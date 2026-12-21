@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>헤롯 가문 | 성경으로 읽는 클릭 가계도</title>
+<style>
+:root{--paper:#f6f3ea;--panel:#fffcf5;--white:#fffefa;--ink:#182c29;--muted:#4f605a;--green:#145447;--deep:#123830;--mint:#e3f0e8;--line:#d9d9ca;--rail:#899c8b;--rust:#774222;--sand:#f4ebdc;--shadow:0 9px 26px #253e2e0a}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}button,input{font:inherit}button{cursor:pointer;color:inherit}a{color:var(--green);text-underline-offset:3px}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #a75d21;outline-offset:3px}h1,h2,h3,p{margin:0}h2,h3{line-height:1.35}ul{margin:0;padding:0;list-style:none}[hidden]{display:none!important}.wrap{max-width:1464px;margin:auto;padding:0 clamp(14px,3vw,42px)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.skip{position:absolute;top:6px;left:10px;transform:translateY(-200%);z-index:20;padding:8px;background:white}.skip:focus{transform:none}
+.hero{background:var(--deep);color:#fcfaef;position:relative;isolation:isolate;overflow:hidden}.hero-inner{padding-block:27px 34px;position:relative}.eyebrow{display:inline-flex;gap:9px;align-items:center;font-size:.79rem;font-weight:800;letter-spacing:.14em;color:#d4e7d9}.eyebrow:before{content:"";display:block;width:18px;height:1px;background:#b59c76}.hero h1{font-size:clamp(2.15rem,5vw,4.1rem);letter-spacing:-.055em;line-height:1.14;margin:10px 0}.hero p{color:#e3eee5;font-size:clamp(.95rem,1.5vw,1.12rem);max-width:42rem}.hero-art{position:absolute;right:3%;bottom:-72px;width:min(40vw,440px);height:236px;color:#c7a976;opacity:.42;z-index:-1;pointer-events:none}.hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.hero-meta span{border:1px solid #d6e5d765;border-radius:100px;font-size:.78rem;font-weight:670;padding:2px 9px;color:#f5f3e8}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-block:21px 16px}.nav{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.nav button,.nav a{min-height:43px;display:inline-flex;align-items:center;padding:7px 13px;text-decoration:none;border:1px solid transparent;border-radius:9px;font-weight:740;font-size:.9rem;background:none;color:var(--muted)}.nav [aria-pressed="true"]{background:var(--deep);color:white}.nav button:hover:not([aria-pressed="true"]),.nav a:hover{background:#ebe8dc;color:var(--ink)}
+.search{display:flex;align-items:center;gap:6px;position:relative;margin:0;flex:0 1 295px}.search svg{color:var(--green);position:absolute;left:12px;pointer-events:none}.search input{width:100%;min-height:45px;border:1px solid #b9c3b5;border-radius:10px;background:var(--white);color:var(--ink);padding:7px 10px 7px 38px}.search input::placeholder{color:#58665f}.search-out{margin-bottom:16px;padding:15px 19px;background:var(--white);border:1px solid var(--line);border-radius:13px}.search-out p{font-size:.9rem;margin-bottom:6px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(305px,340px);gap:18px;align-items:start}.surface,.detail{border:1px solid var(--line);background:var(--panel);border-radius:14px;box-shadow:var(--shadow);min-width:0}.surface{padding:clamp(14px,2vw,23px)}.intro h2,.sources h2{font-size:1.45rem;letter-spacing:-.03em}.intro p{color:var(--muted);margin-top:6px;font-size:.94rem}.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:.8rem;color:var(--muted)}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{display:block;width:19px;border-top:2px solid #728574}.legend .dash{border-top-style:dashed;border-color:#a37c4e}.legend .swatch{width:12px;height:12px;border:1px solid #76a78d;background:var(--mint);border-radius:3px}.footnote{font-size:.8rem;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted)}
+.graph{display:none;position:relative;margin-top:15px}.edges{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}.g-row{position:relative;display:grid;grid-template-columns:42px repeat(7,minmax(0,1fr));gap:5px;align-items:center;margin-top:17px}.g-row:first-of-type{margin-top:0}.g-row.spouses{margin-top:19px}.g-row.spouses+.g-row{margin-top:12px}.g-label{z-index:1;align-self:center;font-size:.72rem;font-weight:800;color:#4e5d53;line-height:1.2}.g-label b{font-size:.9rem;display:block;color:var(--green);font-variant-numeric:tabular-nums}
+.node{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left;min-height:58px;width:100%;padding:7px 6px;border:1px solid #bdc9ba;border-radius:8px;background:var(--white);line-height:1.27;box-shadow:0 2px 0 #243b1f08}.node strong{font-size:.88rem;letter-spacing:-.045em}.node small{font-size:.73rem;color:var(--muted);font-weight:590}.node.ruler{background:#eef4e9;border-color:#9bae99}.node.spouse{min-height:33px;padding:4px 6px;align-items:center;background:var(--sand);border-color:#d6bfa4}.node.spouse strong{font-size:.77rem}.node:hover{border-color:var(--green);box-shadow:0 0 0 2px #14544725}.node[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:white;box-shadow:0 0 0 2px #90b6a0}.node[aria-pressed="true"] small{color:#e6f5eb}.node.spouse[aria-pressed="true"]{background:#754822;color:#fff8eb}
+.mobile-tree{margin-top:15px}.m-start{display:grid;gap:12px;position:relative}.m-start:before{content:"";position:absolute;left:15px;top:22px;bottom:22px;border-left:2px solid var(--rail)}.m-node{min-height:51px;display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:9px;padding:7px 10px}.m-node .names{flex:1;min-width:0}.m-node strong,.m-node small{display:block}.m-node strong{font-size:.96rem}.m-node small{font-size:.8rem;margin-top:3px}.m-node .g-badge{min-width:26px;padding:3px;text-align:center;border-radius:6px;background:var(--mint);color:var(--green);font-size:.68rem;font-weight:800}.m-node[aria-pressed="true"] .g-badge{background:#e3f0e8}.m-node .chev{font-size:1rem;color:var(--green)}.m-node[aria-pressed="true"] .chev{color:white}.m-families{margin:1px 0 0 14px;padding:11px 0 0 14px;border-left:2px solid var(--rail);display:grid;gap:10px}.m-group{position:relative;border:1px solid var(--line);border-radius:9px;padding:8px;min-width:0;background:#fbf9f0}.m-group:before,.m-branch>li:before{content:"";position:absolute;width:12px;left:-13px;top:17px;border-top:2px solid var(--rail)}.m-group:before{width:15px;left:-16px;border-top-style:dashed;border-color:#a37c4e}.m-group>.spouse{width:auto;margin-bottom:7px;min-height:38px;padding:4px 9px}.m-children,.m-branch{display:grid;gap:6px}.m-branch{border-left:2px solid var(--rail);margin-left:11px;padding:6px 0 0 11px}.m-branch>li{position:relative}
+.detail{position:sticky;top:14px;max-height:calc(100dvh - 28px);overflow:auto;scrollbar-color:#9dab9c transparent}.profile-head{padding:19px 20px 15px;background:var(--mint);border-bottom:1px solid #c9dbcd}.profile-head .kick{font-size:.76rem;font-weight:850;color:var(--green);letter-spacing:.035em;margin-bottom:5px}.profile-head h2{font-size:clamp(1.42rem,3vw,1.95rem);letter-spacing:-.045em}.profile-head .period{margin-top:6px;color:#38554a;font-size:.87rem;font-weight:680}.profile-body{padding:15px 20px 20px}.profile-body h3{font-size:.89rem;color:var(--green);margin-bottom:5px}.profile-body p{font-size:.94rem;line-height:1.7}.profile-body section+section{margin-top:14px}.profile-body .notice{background:#f6ede0;border:1px solid #e9d8c2;border-radius:8px;padding:8px 10px}.profile-body .notice h3{color:var(--rust)}.citations{font-size:.8rem;line-height:1.45}.citations li+li{margin-top:6px}.citations a{display:inline-block}.tags{display:flex;flex-wrap:wrap;gap:6px}.tag{background:var(--white);border:1px solid #aebdaf;border-radius:7px;padding:4px 8px;min-height:37px;font-size:.81rem;color:var(--green);font-weight:700}.tag:hover{background:var(--mint)}.tag b{font-weight:850;color:var(--ink)}
+.events{display:grid;gap:8px;margin-top:16px;list-style:none;padding:0}.event{display:grid;grid-template-columns:minmax(145px,.95fr) minmax(0,1.3fr);gap:8px 15px;align-items:center;border:1px solid var(--line);border-radius:9px;background:var(--white);padding:10px 12px}.event button{justify-self:start;padding:3px 8px;min-height:40px;text-align:left;background:var(--mint);color:var(--green);border:1px solid #aebfaf;border-radius:7px;font-size:.89rem;font-weight:800}.event button:hover{background:var(--green);color:white}.event .title{font-size:.92rem;font-weight:700}.event .note{display:block;font-size:.78rem;color:var(--muted);font-weight:500}
+.sources{margin-block:20px 34px;padding:clamp(15px,2vw,23px);border:1px solid var(--line);border-radius:13px;background:var(--panel)}.sources p{font-size:.91rem;color:var(--muted);margin-block:7px 12px}.source-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}.source-grid li{padding:7px 2px;border-top:1px solid var(--line);font-size:.85rem}.source-grid a{font-weight:780}.source-grid small{display:block;color:var(--muted);font-size:.78rem}
+#sheet{border:1px solid var(--line);border-radius:14px;padding:0;background:var(--panel);color:var(--ink);width:min(94vw,520px);max-width:none;max-height:calc(100dvh - 24px);box-shadow:0 12px 40px #10272366;overflow:auto}#sheet::backdrop{background:#12292376}body:has(#sheet[open]){overflow:hidden}.sheet-bar{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;background:var(--panel);padding:5px 10px 5px 16px;border-bottom:1px solid var(--line);font-size:.78rem;font-weight:800;color:var(--muted)}.sheet-bar button{border:1px solid #adbdad;background:white;border-radius:7px;min-height:42px;padding:3px 10px;font-size:.87rem;font-weight:760;color:var(--green)}
+@media(min-width:1200px){.graph{display:block}.mobile-tree,.mobile-only{display:none}}@media(max-width:859px){.layout{display:block}.detail{display:none}.source-grid{grid-template-columns:1fr}}@media(max-width:530px){.hero-inner{padding-block:21px 24px}.hero-art{opacity:.20}.toolbar{margin-top:13px;gap:9px}.nav button,.nav a{padding-inline:9px}.search{flex:1 1 100%}.event{grid-template-columns:1fr;gap:4px}.node strong{letter-spacing:-.02em}.m-families{margin-left:9px;padding-left:11px}.m-group:before{left:-13px;width:12px}}
+.profile-body .scripture{padding:13px 14px;background:#edf4ee;border:1px solid #cedfcf;border-radius:10px}.profile-body .scripture h3,.profile-body .reading h3{font-size:1rem}.scripture .status-label{display:inline-block;padding:2px 8px;margin:0 0 8px;border-radius:20px;background:#d9eadc;color:#234f40;font-size:.76rem;font-weight:820}.verse-list{margin-top:11px;display:grid;gap:8px}.verse-list figure{margin:0;padding:9px 10px;background:var(--white);border:1px solid #d6e1d7;border-radius:7px}.verse-list figcaption{font-size:.77rem;font-weight:780;margin-bottom:3px}.verse-list blockquote{margin:0;font-size:.91rem;line-height:1.64}.scripture .context{margin-top:10px;font-size:.83rem}.scripture .context a{display:inline-block;margin:2px 9px 2px 0}.profile-body .reading{padding:11px 14px;background:var(--sand);border:1px solid #ead9c0;border-radius:10px}.profile-body .reading h3{color:var(--rust)}.profile-body .historical{border-top:1px solid var(--line);padding-top:10px;margin-top:13px}.profile-body .historical summary{color:var(--green);font-size:.91rem;font-weight:780;cursor:pointer;min-height:34px}.profile-body .historical p+p{margin-top:7px}.event-group{margin-top:20px}.event-group h3{font-size:1rem;color:var(--green)}.event-group .events{margin-top:8px}.event .note{margin-top:3px}
+.family-records{margin-top:23px;padding-top:19px;border-top:1px solid var(--line);scroll-margin-top:14px}.record-grid{display:grid;gap:14px;margin-top:13px}.record-group h3{font-size:1rem;color:var(--green);margin-bottom:7px}.record-group ul{display:grid;gap:6px}.record-item{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:8px 10px}.record-item p{margin-top:4px;font-size:.84rem;line-height:1.5;color:var(--muted)}.record-item b{color:var(--ink)}.record-item .tag{min-height:36px;text-align:left}.profile-body .family-facts{background:#faf5eb;border:1px solid #e9d8c2;border-radius:9px;padding:10px 12px}.family-facts dl{margin:0;font-size:.94rem}.family-facts dt{font-size:.82rem;font-weight:800;color:var(--rust);margin-top:6px}.family-facts dd{margin:0 0 6px;line-height:1.63}.family-facts .citations{margin-top:7px}.family-facts .citations li+li{margin-top:4px}@media(min-width:650px) and (max-width:859px),(min-width:1050px){.record-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">가계도 본문으로 건너뛰기</a>
+<header class="hero">
+ <div class="wrap hero-inner">
+ <svg class="hero-art" viewBox="0 0 440 236" fill="none" aria-hidden="true"><path d="M171 221V108a51 51 0 0 1 102 0v113M143 221V108a79 79 0 0 1 158 0v113M111 221V108a111 111 0 0 1 222 0v113M83 221V108a139 139 0 0 1 278 0v113M54 221h336M47 231h350M36 242h372M171 133h102M171 167h102M171 201h102" stroke="currentColor" stroke-width="1.2"/><circle cx="221" cy="108" r="13" stroke="currentColor"/></svg>
+ <div class="eyebrow">성경으로 읽는 헤롯 가문</div>
+ <h1>헤롯 가문 가계도</h1>
+ <p>안티파테르부터 아그리파 2세까지. 가계도에서 이름을 누르면 성경 속 이야기와 핵심 구절, 인물의 행동을 어떻게 읽을 수 있는지 볼 수 있습니다.</p>
+ <div class="hero-meta"><span>5세대</span><span>주요 가계도 · 배우자와 아들 기록</span><span>핵심 성경 구절과 해석</span></div>
+ </div>
+</header>
+<main class="wrap" id="main">
+ <div class="toolbar">
+  <nav class="nav" aria-label="자료 보기"><button type="button" data-view="family" aria-pressed="true" aria-controls="family">가계도</button><button type="button" data-view="bible" aria-pressed="false" aria-controls="bible">성경 이야기</button><a href="#sources">자료 출처 ↓</a></nav>
+  <form class="search" id="search" role="search"><label class="sr" for="query">인물 이름, 별칭 또는 안디바드리 검색</label><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="query" type="search" placeholder="인물 검색 · 예: 안티파스" autocomplete="off" aria-controls="results"></form>
+ </div>
+ <section id="results" class="search-out" aria-label="인물 검색 결과" hidden><p id="search-status" role="status"></p><div id="matches" class="tags"></div></section>
+ <div class="layout">
+  <div>
+   <section class="surface" id="family" aria-labelledby="family-title">
+    <div class="intro"><h2 id="family-title">세대별 가계도</h2><p>위에서 아래로 읽고, 궁금한 인물의 이름을 선택하세요. <a href="#family-records">헤롯 대왕의 배우자와 아들 기록으로 이동 ↓</a></p></div>
+    <div class="legend" aria-label="가계도 범례"><span><i></i>부모와 자녀</span><span><i class="dash"></i>대왕과 배우자</span><span><i class="swatch"></i>주요 통치자</span></div>
+    <div class="graph" id="graph" aria-label="세대별 관계 도표"></div>
+    <div class="mobile-tree" id="mobile-tree" aria-label="세대별 가지 도표"></div>
+    <p class="footnote">이 도표는 주요 인물만 보여 줍니다. 헤롯 대왕 아래의 배우자는 각 가지에 있는 자녀의 어머니입니다. 살로메는 헤로디아 아래에 표시했으며, 아버지는 헤롯 2세입니다. 그 밖의 혼인 관계는 인물 설명에서 확인할 수 있습니다.</p>
+    <section class="family-records" id="family-records" aria-labelledby="family-records-title">
+     <div class="intro"><h2 id="family-records-title">헤롯 대왕의 배우자와 아들</h2><p>가계도에 없는 인물도 이 목록에서 선택할 수 있습니다. 출신·가문과 사망 경위는 성경 본문과 구분해 요세푸스의 기록을 바탕으로 정리했습니다.</p></div>
+     <div class="record-grid" id="record-list"></div>
+     <p class="footnote" id="record-note"></p>
+    </section>
+   </section>
+   <section class="surface" id="bible" aria-labelledby="bible-title" hidden>
+    <div class="intro"><h2 id="bible-title">성경 이야기로 만나는 헤롯 가문</h2><p>예수님의 탄생부터 바울의 변론까지, 사건을 따라 읽어 보세요. 같은 ‘헤롯’이라도 시대와 이야기에 따라 다른 사람입니다.</p></div>
+    <div id="events"></div>
+   </section>
+  </div>
+  <aside class="detail" id="detail" aria-label="선택한 인물의 설명"></aside>
+ </div>
+ <section class="sources" id="sources" aria-labelledby="sources-title">
+  <h2 id="sources-title">자료 출처</h2>
+  <p>인물별 구절은 대한성서공회 《성경전서 개역한글》(1961)을 YouVersion에서 대조한 발췌문입니다. ‘본문 읽기’는 장면에 대한 해석이며, 성경에 없는 가계와 지명 유래는 요세푸스 등 역사 자료와 구분했습니다. 각 인물 설명에서 해당 구절과 자료를 바로 열 수 있습니다.</p>
+  <ul class="source-grid" id="source-list"></ul>
+ </section>
+ <p class="sr" id="announcement" role="status"></p>
+ <noscript><p>인물 설명을 열려면 자바스크립트를 지원하는 브라우저에서 파일을 열어 주세요.</p></noscript>
+</main>
+<dialog id="sheet" aria-label="선택한 인물의 설명"><div class="sheet-bar"><span>인물 설명</span><form method="dialog"><button type="submit" autofocus>닫기 <span aria-hidden="true">×</span></button></form></div><div id="sheet-content"></div></dialog>
+<script type="application/json" id="data">
+{
+ "sources":{
+  "tree":["Posen Library · 헤롯 가문 가계도","빌 넬슨 도표. 여러 세대의 혈연 및 혼인 관계.","https://www.posenlibrary.com/entry/herodian-family-tree"],
+  "rise":["Posen Library · 헤롯 대왕의 집권과 통치","캐럴 바코스. 안티파테르, 로마의 왕 인정, 성전 재건.","https://www.posenlibrary.com/guide/rise-and-rule-herod-great"],
+  "timeline":["Posen Library · 로마 시대 초기 유대 연표","안티파테르의 임명, 헤롯 사후 분할과 로마의 직접 통치.","https://www.posenlibrary.com/entry/timeline-early-roman-period-judea"],
+  "heirs":["Posen Library · 헤롯 대왕의 후계자들","캐럴 바코스. 아켈라오·안티파스·빌립의 통치와 아그리파 왕가.","https://www.posenlibrary.com/guide/herods-successors"],
+  "bar":["Biblical Archaeology Society · 헤롯 가문과 신약 인물","로런스 미키티욱. 주요 인물의 통치 연대와 성경 본문 비교.","https://www.biblicalarchaeology.org/daily/people-cultures-in-the-bible/people-in-the-bible/herod-the-great-herodian-family-tree/"],
+  "j17":["요세푸스 · 《유대 고대사》 제17권","헤롯 대왕의 배우자와 자녀, 안티파테르의 재판과 왕위 계승. 시카고대 웹사이트의 영어 번역.","https://penelope.uchicago.edu/josephus/ant-17.html"],
+  "j18":["요세푸스 · 《유대 고대사》 18.109–256 발췌","헤로디아의 혼인과 살로메의 신원. Posen Library 영어 번역.","https://www.posenlibrary.com/entry/politics-herodias-marriages"],
+  "j19":["요세푸스 · 《유대 고대사》 18.161–167, 19.343–361","아그리파 1세의 통치와 사망. Posen Library 영어 번역.","https://www.posenlibrary.com/entry/herod-agrippa-i"],
+  "j20":["요세푸스 · 《유대 고대사》 18–20권 발췌","아그리파 1세의 자녀, 버니게와 드루실라의 혼인. Posen Library 영어 번역.","https://www.posenlibrary.com/entry/berenices-birth-and-marriages"],
+  "j16":["요세푸스 · 《유대 고대사》 제16권 5장 2절","헤롯 대왕이 아버지 안티파테르의 이름을 따 안디바드리(Antipatris)라 명명한 기록. 같은 권은 알렉산더와 아리스토불루스의 왕위 계승 갈등도 다룹니다.","https://penelope.uchicago.edu/josephus/ant-16.html"],
+  "j15":["요세푸스 · 《유대 고대사》 제15권 7장","하스몬 왕가 출신 마리암네 1세의 처형. 시카고대 웹사이트의 영어 번역.","https://penelope.uchicago.edu/josephus/ant-15.html"],
+  "bg":["YouVersion · 대한성서공회 개역한글 (KRV)","마태복음·마가복음·누가복음·사도행전. 구절 발췌와 문맥 읽기의 출처.","https://www.bible.com/ko/versions/88"]
+ },
+ "people":{
+ "father":{"name":"안티파테르","gen":1,"short":"가문의 기반","alias":"이두매인 안티파테르, Antipater the Idumaean, 안티파테르 2세, 안디바드리, 안티파트리스, Antipatris","period":"기원전 47년 유대 행정관 임명","kin":"헤롯 대왕과 파사엘의 아버지. 아래 도표의 ‘안티파테르(아들)’은 그의 손자이자 동명이인입니다.","history":"이두매 출신 유력자입니다. 율리우스 카이사르를 도운 뒤 로마 시민권을 받고 유대 행정관이 되었습니다. 두 아들 파사엘과 헤롯을 각각 예루살렘과 갈릴리의 책임자로 세워 가문이 성장할 기반을 마련했습니다.","refs":["rise","timeline"],"related":[["great","아들"],["son","동명이인·손자"]]},
+ "great":{"name":"헤롯 대왕","gen":2,"short":"유대의 왕","alias":"헤롯 1세, Herod the Great","period":"실질 통치: 기원전 37–4년경","ruler":true,"kin":"안티파테르의 아들. 아켈라오·안티파스·분봉왕 빌립의 아버지이자 아그리파 1세의 할아버지입니다.","history":"기원전 40년에 로마 원로원의 왕위 인정을 받았고, 기원전 37년에 예루살렘을 장악했습니다. 예루살렘 제2성전을 대규모로 재건·확장했으며, 가이사랴 항구 도시를 개발했습니다. 왕위 계승을 둘러싼 갈등 속에서 아내 마리암네 1세와 세 아들을 처형했습니다.","bible":"마태복음은 동방박사 방문 뒤 헤롯이 베들레헴과 그 인근의 두 살 이하 남자아이들을 죽이라고 명했다고 전합니다. 이 사건은 마태복음의 기록으로 소개하며, 다른 고대 자료의 독립적인 확인과는 구분합니다.","pass":[["마태복음 2장","Matthew 2"]],"refs":["rise","j17"],"related":[["father","아버지"],["mari1","배우자"],["arch","아들"],["antipas","아들"],["philip","아들"]]},
+ "doris":{"name":"도리스","gen":2,"short":"헤롯 대왕의 배우자","wife":true,"kin":"헤롯 대왕의 배우자이자 안티파테르(아들)의 어머니입니다.","history":"요세푸스는 헤롯 말기에 아들 안티파테르를 둘러싼 왕위 계승 갈등과 관련해 도리스를 언급합니다.","refs":["j17","tree"],"related":[["great","배우자"],["son","아들"]]},
+ "mari2":{"name":"마리암네 2세","gen":2,"short":"헤롯 대왕의 배우자","wife":true,"kin":"대제사장 시몬의 딸이며, 헤롯 2세의 어머니입니다.","history":"요세푸스에 따르면 헤롯 대왕은 말년에 마리암네 2세와 이혼하고, 그 아들을 후계 유언에서 제외했습니다. 하스몬 왕가 출신인 마리암네 1세와는 다른 사람입니다.","refs":["j17","j18"],"related":[["great","배우자"],["herod2","아들"],["mari1","동명이인"]]},
+ "mari1":{"name":"마리암네 1세","gen":2,"short":"하스몬 왕가 출신","wife":true,"kin":"하스몬 왕가 출신으로, 헤롯 대왕과의 사이에서 알렉산더와 아리스토불루스 4세 등을 낳았습니다.","history":"헤롯 대왕과의 혼인은 헤롯 가문과 앞선 하스몬 왕가를 이어 주었습니다. 궁정 내 갈등 속에서 남편의 명령으로 처형되었습니다.","refs":["tree","rise","j17"],"related":[["great","배우자"],["alex","아들"],["arist","아들"],["mari2","동명이인"]]},
+ "malth":{"name":"말타케","gen":2,"short":"헤롯 대왕의 배우자","wife":true,"kin":"사마리아 출신으로 헤롯 아켈라오와 헤롯 안티파스의 어머니입니다. 두 사람은 어머니가 같은 형제입니다.","history":"헤롯 대왕이 죽은 뒤 두 아들은 다른 지역을 다스렸습니다. 아켈라오는 유대·사마리아·이두매, 안티파스는 갈릴리·베레아를 맡았습니다.","refs":["j17","heirs"],"related":[["great","배우자"],["antipas","아들"],["arch","아들"]]},
+ "cleo":{"name":"클레오파트라","gen":2,"short":"예루살렘 출신","wife":true,"kin":"헤롯 대왕의 배우자이자 분봉왕 빌립의 어머니입니다.","history":"요세푸스는 이 인물을 ‘예루살렘의 클레오파트라’로 부릅니다. 같은 이름으로 널리 알려진 이집트 여왕 클레오파트라 7세와는 다른 사람입니다.","refs":["j17","tree"],"related":[["great","배우자"],["philip","아들"]]},
+ "son":{"name":"안티파테르","label":"안티파테르 (아들)","gen":3,"short":"한때 왕위 후계자","alias":"안티파테르 3세, Antipater","period":"기원전 4년경 사망","kin":"헤롯 대왕과 도리스의 아들. 헤롯 대왕의 아버지 안티파테르와는 다른 인물입니다.","history":"한때 헤롯 대왕이 지목한 후계자였으나, 아버지를 해치려 했다는 혐의로 재판을 받았습니다. 요세푸스에 따르면 헤롯 대왕이 죽기 직전 그를 처형했습니다.","refs":["j17"],"related":[["great","아버지"],["doris","어머니"],["father","동명이인·할아버지"]]},
+ "herod2":{"name":"헤롯 2세","gen":3,"short":"헤로디아의 첫 남편","alias":"헤롯 빌립 1세, Herod II, Herod Philip","kin":"헤롯 대왕과 마리암네 2세의 아들. 헤로디아의 첫 남편이며 살로메의 아버지입니다.","history":"왕위를 물려받거나 분봉왕이 되지 않았습니다. 요세푸스는 그를 ‘헤롯’으로 부르며, 북동부를 통치한 분봉왕 빌립과 구별합니다.","bible":"마가복음 6:17은 헤로디아의 앞선 남편을 ‘빌립’으로 부릅니다. 이 때문에 ‘헤롯 빌립 1세’라는 이름으로도 소개되지만, 이 도표에서는 분봉왕 빌립과 혼동하지 않도록 ‘헤롯 2세’라고 표기했습니다.","pass":[["마가복음 6:17–18","Mark 6:17-18"]],"refs":["j17","j18","bar"],"related":[["mari2","어머니"],["herodias","첫 혼인 상대"],["salome","딸"],["philip","다른 인물·이복형제"]]},
+ "alex":{"name":"알렉산더","gen":3,"short":"헤롯 대왕의 아들","kin":"헤롯 대왕과 마리암네 1세의 아들이며 아리스토불루스 4세의 형제입니다.","history":"왕위 계승을 둘러싼 갈등 속에서 아리스토불루스 4세와 함께 아버지의 명령으로 처형되었습니다.","refs":["tree","j17"],"related":[["great","아버지"],["mari1","어머니"],["arist","형제"]]},
+ "arist":{"name":"아리스토불루스 4세","gen":3,"short":"아그리파 왕가로 이어짐","alias":"Aristobulus IV","kin":"헤롯 대왕과 마리암네 1세의 아들. 베레니케와의 사이에서 헤로디아와 아그리파 1세 등을 낳았습니다. 그의 배우자 베레니케는 사도행전에 등장하는 손녀 버니게와 다른 인물입니다.","history":"헤롯 대왕의 명령으로 형제 알렉산더와 함께 처형되었습니다. 아들 아그리파 1세는 훗날 유대의 왕이 되었습니다.","refs":["j17","j18","j19"],"related":[["mari1","어머니"],["alex","형제"],["herodias","딸"],["agrippa1","아들"]]},
+ "antipas":{"name":"헤롯 안티파스","gen":3,"short":"갈릴리·베레아 분봉왕","alias":"분봉왕 헤롯, 헤롯 안티바, Herod Antipas","period":"기원전 4년경–기원후 39년","ruler":true,"kin":"헤롯 대왕과 말타케의 아들. 이복형제 헤롯 2세의 아내였던 조카 헤로디아와 결혼했습니다.","history":"갈릴리와 베레아의 분봉왕이었습니다. 마가복음에서는 ‘왕’으로도 불리지만, 정식 통치 칭호는 분봉왕이었습니다. 기원후 39년에 폐위되어 유배되었습니다.","bible":"마가복음은 세례 요한이 안티파스의 결혼을 비판한 뒤 투옥되고 처형되었다고 전합니다. 누가복음에는 빌라도가 예수님을 안티파스에게 보내는 장면이 나옵니다.","pass":[["마가복음 6:14–29","Mark 6:14-29"],["누가복음 23:6–12","Luke 23:6-12"]],"refs":["heirs","bar","j18"],"related":[["malth","어머니"],["arch","형제"],["herodias","배우자"],["herod2","이복형제"]]},
+ "arch":{"name":"헤롯 아켈라오","gen":3,"short":"유대 지역 통치자","alias":"아켈라오, Herod Archelaus","period":"기원전 4년경–기원후 6년","ruler":true,"kin":"헤롯 대왕과 말타케의 아들이며, 안티파스와 어머니가 같은 형제입니다.","history":"로마는 아켈라오에게 유대·사마리아·이두매의 통치권을 주었지만, 왕이 아닌 민족 통치자(에트나르크) 칭호를 부여했습니다. 기원후 6년 폐위된 뒤 그의 영토는 로마의 직접 통치를 받았습니다.","bible":"마태복음에 따르면 요셉은 아켈라오가 유대를 다스린다는 말을 듣고 그곳으로 가기를 두려워해 갈릴리로 향했습니다.","pass":[["마태복음 2:19–23","Matthew 2:19-23"]],"refs":["heirs","bar"],"related":[["great","아버지"],["malth","어머니"],["antipas","형제"]]},
+ "philip":{"name":"분봉왕 빌립","gen":3,"short":"북동부 지역 분봉왕","alias":"빌립 2세, 헤롯 빌립 2세, Philip the Tetrarch","period":"기원전 4년경–기원후 34년","ruler":true,"kin":"헤롯 대왕과 예루살렘의 클레오파트라의 아들. 헤로디아의 딸 살로메와 결혼했습니다.","history":"갈릴리 북동쪽의 이두래·드라고닛 등 여러 지역을 다스렸습니다. 파니아스 일대를 정비한 도시가 가이사랴 빌립보입니다. 헤로디아의 첫 남편인 헤롯 2세와는 다른 인물입니다.","bible":"누가복음은 빌립을 이두래와 드라고닛의 분봉왕으로 소개합니다. 마태복음에서 베드로가 예수님을 그리스도로 고백한 장소는 가이사랴 빌립보 지방입니다.","pass":[["누가복음 3:1","Luke 3:1"],["마태복음 16:13–16","Matthew 16:13-16"]],"refs":["heirs","bar","j18"],"related":[["cleo","어머니"],["herod2","다른 인물·이복형제"],["salome","배우자"]]},
+ "herodias":{"name":"헤로디아","gen":4,"short":"아그리파 1세의 누이","alias":"Herodias","kin":"아리스토불루스 4세의 딸이자 아그리파 1세의 누이. 첫 남편 헤롯 2세와의 사이에서 살로메를 낳았습니다.","history":"첫 남편 헤롯 2세와 갈라선 뒤 그의 이복형제인 헤롯 안티파스와 결혼했습니다. 요세푸스에 따르면 안티파스가 폐위되자 그와 함께 유배되었습니다.","bible":"마가복음은 세례 요한이 이 결혼을 비판했고, 헤로디아가 딸에게 세례 요한의 머리를 청하라고 했다고 전합니다.","pass":[["마가복음 6:17–29","Mark 6:17-29"]],"refs":["j18"],"related":[["arist","아버지"],["agrippa1","형제"],["herod2","첫 남편"],["antipas","두 번째 남편"],["salome","딸"]]},
+ "agrippa1":{"name":"헤롯 아그리파 1세","gen":4,"short":"유대를 다시 통치","alias":"아그리빠 1세, 헤롯 왕, Herod Agrippa I","period":"전체 재위 기원후 37–44년 · 유대 통치 41–44년","ruler":true,"kin":"아리스토불루스 4세의 아들이자 헤롯 대왕의 손자입니다. 헤로디아의 형제이며 아그리파 2세·버니게·드루실라의 아버지입니다.","history":"기원후 37년부터 일부 지역을 다스렸고, 41년 클라우디우스 황제에게 유대와 사마리아 등을 받아 통치 영역을 넓혔습니다. 44년에 가이사랴에서 사망했습니다.","bible":"사도행전 12장의 ‘헤롯 왕’입니다. 요한의 형제 야고보를 처형하고 베드로를 가두었습니다. 사도행전과 요세푸스는 모두 가이사랴에서의 죽음을 전하지만 사건의 세부 묘사는 다릅니다.","pass":[["사도행전 12:1–5, 20–23","Acts 12:1-5,20-23"]],"refs":["j19","j20","bar"],"related":[["arist","아버지"],["herodias","누이"],["agrippa2","아들"],["berenice","딸"],["drusilla","딸"]]},
+ "salome":{"name":"살로메","gen":5,"short":"헤로디아의 딸","alias":"살로메 2세, Salome","kin":"헤롯 2세와 헤로디아의 딸입니다. 분봉왕 빌립과 결혼했습니다.","history":"요세푸스는 헤로디아의 딸을 ‘살로메’라 부르며, 분봉왕 빌립과의 혼인을 기록합니다.","bible":"마가복음은 안티파스의 잔치에서 춤을 추고 요한의 머리를 요구한 인물을 ‘헤로디아의 딸’이라고만 부릅니다. 그 딸을 살로메로 보는 것은 요세푸스의 이름 기록과 대조한 것입니다.","pass":[["마가복음 6:21–28","Mark 6:21-28"]],"refs":["j18","bar"],"related":[["herod2","아버지"],["herodias","어머니"],["philip","배우자"]]},
+ "agrippa2":{"name":"헤롯 아그리파 2세","gen":5,"short":"헤롯 왕조의 마지막 왕","alias":"아그리빠 2세, 아그립바, 아그리파 왕, Herod Agrippa II","period":"기원후 1세기 후반 활동","ruler":true,"kin":"헤롯 아그리파 1세의 아들이며, 버니게와 드루실라의 오빠입니다.","history":"헤롯 왕조의 마지막 왕입니다. 아버지처럼 유대 본토를 다스린 것은 아니며, 로마의 후원 아래 유대 바깥의 일부 지역을 통치했습니다. 기원후 66년 시작된 유대 전쟁에서 로마 편에 섰습니다.","bible":"사도행전 25–26장의 ‘아그립바 왕’(개역한글)입니다. 버니게와 함께 가이사랴에서 로마 총독 베스도가 마련한 자리에서 바울의 변론을 들었습니다.","pass":[["사도행전 25:13–26:32","Acts 25:13-26:32"]],"refs":["j19","heirs","bar"],"related":[["agrippa1","아버지"],["berenice","누이"],["drusilla","누이"]]},
+ "berenice":{"name":"버니게","gen":5,"short":"바울의 변론을 들음","alias":"베레니케, 베르니케, Berenice","kin":"아그리파 1세의 딸이며 아그리파 2세와 드루실라의 자매입니다.","history":"요세푸스에 따르면 칼키스의 왕이었던 숙부 헤롯과 결혼한 적이 있습니다. 성경에서 아그리파 2세와 함께 등장하는 버니게는 이 인물입니다.","bible":"아그리파 2세와 함께 가이사랴를 방문했고, 총독 베스도 앞에서 바울의 변론을 들었습니다.","pass":[["사도행전 25:13, 23","Acts 25:13,23"],["사도행전 26:30–32","Acts 26:30-32"]],"refs":["j20","bar"],"related":[["agrippa1","아버지"],["agrippa2","오빠"],["drusilla","자매"]]},
+ "drusilla":{"name":"드루실라","gen":5,"short":"벨릭스 총독의 아내","alias":"두루실라, Drusilla","kin":"아그리파 1세의 딸이며 아그리파 2세와 버니게의 자매입니다.","history":"유대의 로마 총독 벨릭스와 결혼했습니다. 요세푸스는 둘 사이에 아들 아그리파가 있었다고 전합니다. 이 아들은 드루실라의 오빠 아그리파 2세와 다른 사람입니다.","bible":"사도행전 24:24의 ‘드루실라’(YouVersion 개역한글)입니다. 남편 벨릭스와 함께 바울이 그리스도에 대한 믿음을 말하는 것을 들었습니다. 버니게가 참석한 베스도 앞 변론과는 다른 사건입니다.","pass":[["사도행전 24:24–26","Acts 24:24-26"]],"refs":["j20","bar"],"related":[["agrippa1","아버지"],["agrippa2","오빠"],["berenice","자매"]]}
+ },
+ "groups":[["doris","son"],["mari2","herod2"],["mari1","alex","arist"],["malth","antipas","arch"],["cleo","philip"]],
+ "children":{"arist":["herodias","agrippa1"],"herodias":["salome"],"agrippa1":["agrippa2","berenice","drusilla"]},
+ "rows":[["01",[["father",4,2]]],["02",[["great",4,2]]],["혼인",[["doris",2],["mari2",3],["mari1",4,2],["malth",6,2],["cleo",8]]],["03",[["son",2],["herod2",3],["alex",4],["arist",5],["antipas",6],["arch",7],["philip",8]]],["04",[["herodias",4],["agrippa1",6,2]]],["05",[["salome",4],["agrippa2",6],["berenice",7],["drusilla",8]]]],
+ "events":[
+  ["예수님의 탄생과 유년기",[["great","동방박사 방문과 베들레헴의 비극","마태복음 2:1–18"],["arch","요셉 가족이 유대를 피해 나사렛에 정착함","마태복음 2:19–23"]]],
+  ["세례 요한과 예수님의 공생애",[["philip","세례 요한이 활동하기 시작할 때의 분봉왕","누가복음 3:1–2 · 가이사랴 빌립보: 마태복음 16:13–16"],["herod2","세례 요한이 혼인을 책망함","마가복음 6:17–18 · 첫 남편을 ‘빌립’으로 언급"],["herodias","헤로디아가 딸에게 요한의 머리를 청하라고 함","마가복음 6:19–24"],["salome","잔치에 나온 헤로디아의 딸","마가복음 6:22–28 · 성경은 이름을 밝히지 않음"],["antipas","요한을 처형하고, 훗날 예수님을 심문하고 조롱함","마가복음 6:14–29 · 누가복음 23:6–12"]]],
+  ["초대교회와 바울",[["agrippa1","야고보의 죽음과 베드로의 투옥","사도행전 12장"],["father","바울이 호송 중에 거친 도시 안디바드리","사도행전 23:31–33 · 인물이 아닌 지명"],["drusilla","벨릭스와 함께 바울의 말을 들음","사도행전 24:24–26"],["agrippa2","바울의 변론을 듣고 사형에 해당하는 죄가 없다고 봄","사도행전 25:22–27 · 26:27–32"],["berenice","아그리파와 함께 바울의 변론 자리에 참석함","사도행전 25:13, 23 · 26:30–32"]]]
+ ]
+}
+</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('data').textContent), people=data.people;
+const q=(s)=>document.querySelector(s), all=(s)=>[...document.querySelectorAll(s)];
+const graph=q('#graph'), mobileTree=q('#mobile-tree'), detail=q('#detail'), sheet=q('#sheet'), sheetContent=q('#sheet-content');
+const narrow=matchMedia('(max-width: 859px)');
+const esc=(s)=>String(s).replace(/[&<>"']/g,(m)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const bibleUrl=(ref)=>'https://www.bible.com/ko/bible/88/'+encodeURIComponent(ref)+'.KRV';
+const readings={
+ father:{kind:'인물 미등장 · 지명으로 연결',heading:'안디바드리: 아버지의 이름이 남은 도시',story:'안티파테르는 신약에 인물로 등장하지 않습니다. 사도행전에서 로마 군인들은 예루살렘에서 바울을 데리고 밤에 안디바드리에 이릅니다. 이튿날 보병은 돌아가고, 기병은 호송을 이어 가이사랴의 총독 벨릭스에게 바울을 넘깁니다.',verses:[['사도행전 23:31','ACT.23.31','보병이 명을 받은대로 밤에 바울을 데리고 안디바드리에 이르러']],context:[['사도행전 23:23–35','ACT.23.23-35']],historyTitle:'지명 유래 · 요세푸스 기록',extra:'요세푸스의 《유대 고대사》 제16권 5장 2절에 따르면, 헤롯 대왕은 가파르사바(Capharsaba) 평야에 세운 도시를 아버지 안티파테르의 이름을 따 ‘안디바드리’(Antipatris)라 불렀습니다. 성경 자체는 지명의 유래를 설명하지 않습니다.',refs:['j16'],read:'사도행전의 초점은 안티파테르의 성격이 아니라, 살해 음모를 피해 바울이 호송되는 과정입니다. 이 구절로 안티파테르의 성격을 판단할 수는 없습니다.'},
+ great:{story:'동방박사들이 ‘유대인의 왕’으로 나신 이를 묻자 헤롯이 동요합니다. 그는 박사들에게 경배하겠다고 말하지만, 요셉은 헤롯이 아기를 죽이려 한다는 경고를 받고 이집트로 피합니다. 마태복음은 헤롯이 베들레헴과 그 주변의 두 살 이하 남자아이들을 죽였다고 전합니다.',verses:[['마태복음 2:8','MAT.2.8','찾거든 내게 고하여 나도 가서 그에게 경배하게 하라'],['마태복음 2:16','MAT.2.16','이에 헤롯이 박사들에게 속은 줄을 알고 심히 노하여']],context:[['마태복음 2장','MAT.2']],read:'경배하겠다는 말(8절)과 아기를 죽이려는 행동(13, 16절)이 대비됩니다. 이야기 속 헤롯은 새 왕의 소식을 자기 권력에 대한 위협으로 받아들이고, 그 위협을 없애려 폭력을 택하는 통치자로 읽힙니다.',extra:'베들레헴 사건은 마태복음의 서술입니다. 요세푸스가 기록한 왕실 숙청과는 출처가 다르며, 이 사건은 다른 고대 자료에서 독립적으로 확인되지 않습니다.',refs:['j16']},
+ arch:{story:'헤롯 대왕이 죽자 요셉은 이집트에서 돌아옵니다. 아켈라오가 아버지를 이어 유대를 다스린다는 소식을 듣고 그곳으로 가기를 두려워합니다. 꿈에서 지시를 받은 뒤 갈릴리의 나사렛에 자리 잡습니다.',verses:[['마태복음 2:22','MAT.2.22','아켈라오가 그 부친 헤롯을 이어 유대의 임금 됨을 듣고 거기로 가기를 무서워하더니']],context:[['마태복음 2:19–23','MAT.2.19-23']],read:'아켈라오가 직접 요셉 가족을 뒤쫓았다는 기록은 없습니다. 이 장면에서 중요한 것은 그의 통치가 요셉에게 두려움의 이유가 되었고, 꿈의 지시를 따라 가족이 갈릴리로 향했다는 점입니다.'},
+ antipas:{story:'마가복음에서 안티파스는 세례 요한이 자신의 혼인을 책망하자 그를 가둡니다. 요한을 의롭고 거룩하게 여기던 그는 잔치에서 한 맹세와 손님들 때문에 요한을 죽이라고 명합니다. 누가복음에서는 이적을 보고 싶어 예수님을 심문했다가, 대답을 듣지 못하자 군인들과 함께 조롱하고 빌라도에게 돌려보냅니다.',verses:[['마가복음 6:20','MRK.6.20','그의 말을 들을 때에 크게 번민을 느끼면서도 달게 들음이러라'],['마가복음 6:26','MRK.6.26','왕이 심히 근심하나 자기의 맹세한 것과 그 앉은 자들을 인하여 저를 거절할 수 없는지라'],['누가복음 23:8','LUK.23.8','또한 무엇이나 이적 행하심을 볼까 바랐던 연고러라']],context:[['마가복음 6:14–29','MRK.6.14-29'],['누가복음 13:31–33','LUK.13.31-33'],['누가복음 23:6–12','LUK.23.6-12'],['사도행전 4:27','ACT.4.27'],['사도행전 13:1','ACT.13.1']],read:'요한의 말을 기꺼이 듣던 사람이 손님들 앞에서는 그를 죽이라는 명령을 내립니다. 마가복음은 옳다고 여기는 것과 체면이 충돌할 때 그가 어떤 결정을 내렸는지 보여 줍니다. 누가복음에서는 예수님을 보고 싶어 하던 호기심이 존중으로 이어지지 않고 조롱으로 바뀝니다.'},
+ philip:{story:'누가복음은 하나님 말씀이 세례 요한에게 임한 시기를 밝히며 빌립을 이두래와 드라고닛의 분봉왕으로 소개합니다. 마태복음에서는 그와 역사적으로 연결되는 지명인 가이사랴 빌립보 지방이 베드로가 예수님을 그리스도로 고백하는 배경이 됩니다. 빌립 자신이 그 자리에 등장하지는 않습니다.',verses:[['누가복음 3:1','LUK.3.1','그 동생 빌립이 이두래와 드라고닛 지방의 분봉왕으로'],['마태복음 16:16','MAT.16.16','주는 그리스도시요 살아계신 하나님의 아들이시니이다']],context:[['누가복음 3:1–2','LUK.3.1-2'],['마태복음 16:13–16','MAT.16.13-16']],read:'누가복음에서 빌립은 요한이 활동하기 시작한 시대의 배경입니다. 마태복음의 중심은 도시의 통치자가 아니라 베드로가 예수님을 누구로 고백하는가입니다. 두 구절만으로 빌립의 성격을 판단할 수는 없습니다.'},
+ herod2:{kind:'성경에서 다른 이름으로 언급',story:'개역한글 마가복음 6:17은 헤로디아의 앞선 남편을 ‘빌립’이라고 부릅니다. 요세푸스는 마리암네 2세의 아들이자 헤로디아의 첫 남편을 ‘헤롯’으로 기록합니다. 이 가계도에서는 그를 ‘헤롯 2세’로 표기하며, 누가복음 3:1의 분봉왕 빌립과 구별합니다.',verses:[['마가복음 6:17','MRK.6.17','전에 헤롯이 자기가 동생 빌립의 아내 헤로디아에게 장가 든 고로']],context:[['마가복음 6:17–18','MRK.6.17-18']],read:'첫 남편은 요한이 안티파스의 혼인을 책망하는 배경에서만 언급됩니다. 그의 말이나 반응은 기록되어 있지 않아, 이 장면으로 성격이나 행동을 판단할 수 없습니다.'},
+ herodias:{story:'세례 요한이 안티파스와의 혼인을 책망하자 헤로디아는 요한을 원수로 여깁니다. 안티파스가 생일 잔치에서 무엇이든 주겠다고 하자, 무엇을 청할지 묻는 딸에게 요한의 머리를 요구하라고 합니다.',verses:[['마가복음 6:19','MRK.6.19','헤로디아가 요한을 원수로 여겨 죽이고자 하였으되'],['마가복음 6:24','MRK.6.24','그 어미가 가로되 세례 요한의 머리를 구하라 하니']],context:[['마가복음 6:17–29','MRK.6.17-29'],['마태복음 14:3–12','MAT.14.3-12'],['누가복음 3:19–20','LUK.3.19-20']],read:'마가복음은 헤로디아가 요한의 책망에 적대적으로 반응하고 잔치에서 열린 기회를 이용했다고 묘사합니다. 딸에게 요구를 지시한 사람은 헤로디아이고, 처형을 명령한 책임은 안티파스에게 있습니다.'},
+ salome:{kind:'성경에 이름 없이 등장',story:'개역한글 마가복음은 잔치에서 춤춘 인물을 ‘헤로디아의 딸’로 부릅니다. 딸은 무엇을 청할지 어머니에게 묻고, 조언에 따라 요한의 머리를 요구합니다. 그 이름을 살로메로 아는 것은 요세푸스가 헤로디아의 딸을 그렇게 기록했기 때문입니다.',verses:[['마가복음 6:22','MRK.6.22','헤로디아의 딸이 친히 들어와 춤을 추어'],['마가복음 6:25','MRK.6.25','세례 요한의 머리를 소반에 담아 곧 내게 주기를 원하옵나이다']],context:[['마가복음 6:21–28','MRK.6.21-28'],['마태복음 14:6–11','MAT.14.6-11']],read:'딸이 직접 요청한 행동은 기록되어 있지만, 그가 먼저 요한의 죽음을 원했다거나 어떤 감정으로 요구했는지는 기록되어 있지 않습니다. 어머니가 지시하고, 딸이 전달하고, 안티파스가 처형을 명하는 각자의 행동을 구분해 읽을 수 있습니다.'},
+ agrippa1:{story:'사도행전 12장의 헤롯 왕은 요한의 형제 야고보를 죽이고, 사람들이 이를 기뻐하는 것을 보고 베드로도 가둡니다. 교회는 베드로를 위해 기도하고, 본문은 그가 천사의 도움으로 옥에서 나왔다고 전합니다. 뒤이어 가이사랴에서 왕이 신처럼 추앙받다가 죽고, 하나님의 말씀이 더 널리 퍼집니다.',verses:[['사도행전 12:2','ACT.12.2','요한의 형제 야고보를 칼로 죽이니'],['사도행전 12:23','ACT.12.23','헤롯이 영광을 하나님께로 돌리지 아니하는고로'],['사도행전 12:24','ACT.12.24','하나님의 말씀은 흥왕하여 더하더라']],context:[['사도행전 12장','ACT.12']],read:'3절은 왕이 사람들의 호응을 보고 박해를 확대했다고 전합니다. 23~24절은 하나님께 영광을 돌리지 않은 왕의 죽음과, 박해에도 퍼져 가는 말씀을 나란히 놓습니다.',extra:'요세푸스도 가이사랴에서 왕이 신적 존재로 추앙받고 사망했다고 기록하지만, 병의 경과와 사건의 세부 묘사는 사도행전과 다릅니다.'},
+ agrippa2:{story:'아그립바 왕은 버니게와 함께 가이사랴에 와서 총독 베스도가 마련한 자리에서 바울의 변론을 듣습니다. 바울은 그에게 선지자를 믿느냐고 묻습니다. 이후 왕은 바울이 가이사에게 상소하지 않았더라면 풀려날 수 있었을 것이라고 베스도에게 말합니다.',verses:[['사도행전 26:28','ACT.26.28','네가 적은 말로 나를 권하여 그리스도인이 되게 하려 하는도다'],['사도행전 26:32','ACT.26.32','이 사람이 만일 가이사에게 호소하지 아니하였더면 놓을 수 있을뻔하였다 하니라']],context:[['사도행전 25:13–27','ACT.25.13-27'],['사도행전 26장','ACT.26']],read:'아그리파는 바울의 말을 직접 듣고 싶어 하며(25:22), 그가 풀려날 수 있었을 것이라고 판단합니다. 그러나 26:28의 말투가 진지했는지, 반문이나 거리 두기였는지, 그가 믿게 되었는지는 본문만으로 단정할 수 없습니다.'},
+ berenice:{story:'버니게는 아그리파 2세와 함께 베스도에게 인사하러 가이사랴에 옵니다. 이튿날 두 사람은 위의를 갖추고 신문소에 들어가 바울의 변론을 듣습니다. 변론 뒤 버니게가 왕과 총독, 배석자들과 함께 물러나는 장면도 나옵니다.',verses:[['사도행전 25:23','ACT.25.23','아그립바와 버니게가 크게 위의를 베풀고 와서'],['사도행전 26:30','ACT.26.30','왕과 총독과 버니게와 그 함께 앉은 사람들이 다 일어나서']],context:[['사도행전 25:13–27','ACT.25.13-27'],['사도행전 26:30–32','ACT.26.30-32']],read:'권력자들이 위의를 갖추고 들어오는 모습과, 결박된 바울이 그들 앞에서 담대하게 말하는 모습이 대비됩니다. 버니게는 그 자리에 있었지만, 그녀 개인의 발언이나 믿음은 기록되지 않았습니다.'},
+ drusilla:{story:'총독 벨릭스는 유대인 아내 드루실라와 함께 바울이 그리스도 예수를 믿는 도를 말하는 것을 듣습니다. 바울이 의와 절제와 장차 올 심판을 말하자 벨릭스는 두려워합니다.',verses:[['사도행전 24:24','ACT.24.24','벨릭스가 그 아내 유대 여자 드루실라와 함께 와서 바울을 불러'],['사도행전 24:25','ACT.24.25','바울이 의와 절제와 장차 오는 심판을 강론하니']],context:[['사도행전 24:24–26','ACT.24.24-26']],read:'바울은 권력자 앞에서도 의와 절제, 심판을 말합니다. 그러나 두려워한 사람으로 명시된 이는 벨릭스입니다. 드루실라의 반응이나 성격을 그와 같았다고 해석할 근거는 없습니다.'},
+ doris:{story:'도리스는 성경에 이름이나 행동이 기록되지 않습니다. 예수님 탄생 당시의 헤롯 대왕은 마태복음 2장에서 읽을 수 있지만, 도리스와 아들 안티파테르의 왕위 계승 이야기는 요세푸스가 전합니다.',context:[['가족 배경 · 마태복음 2장','MAT.2']]},
+ mari1:{story:'마리암네 1세의 이름이나 처형은 성경에 나오지 않습니다. 하스몬 왕가와 헤롯 가문이 혼인으로 이어진 배경과 마리암네의 생애는 역사 기록에서 확인할 수 있습니다.',refs:['j15']},
+ mari2:{story:'마리암네 2세는 성경에 직접 등장하지 않습니다. 마가복음의 헤로디아 혼인 이야기와 이어지는 지점은 아들 헤롯 2세입니다. 그가 마리암네 2세의 아들이라는 정보는 요세푸스의 기록입니다.',context:[['아들이 언급되는 장면 · 마가복음 6:17–18','MRK.6.17-18']]},
+ malth:{story:'말타케의 이름은 성경에 나오지 않습니다. 두 아들 가운데 아켈라오는 마태복음에서 요셉 가족의 귀향 때, 안티파스는 누가복음에서 예수님의 재판 때 나옵니다. 두 사람의 어머니가 말타케라는 사실은 역사 기록에서 확인됩니다.',context:[['아켈라오 · 마태복음 2:22','MAT.2.22'],['안티파스 · 누가복음 23:6–12','LUK.23.6-12']]},
+ cleo:{story:'예루살렘의 클레오파트라는 성경에 등장하지 않습니다. 누가복음은 아들 빌립을 분봉왕으로 소개하지만 어머니의 이름은 밝히지 않습니다.',context:[['아들 빌립 · 누가복음 3:1','LUK.3.1']]},
+ son:{story:'헤롯 대왕의 아들 안티파테르는 성경에 등장하지 않습니다. ‘안디바드리’는 그의 이름을 딴 도시가 아닙니다. 같은 이름을 가진 그의 할아버지, 곧 헤롯 대왕의 아버지와 연결되는 지명입니다.'},
+ alex:{story:'이 알렉산더는 성경에 나오는 동명이인들과 다른 사람입니다. 아버지 헤롯 대왕과의 왕위 계승 갈등이나 형제 아리스토불루스와 함께 처형된 이야기는 성경이 아니라 요세푸스의 기록입니다.',refs:['j16']},
+ arist:{story:'아리스토불루스 4세는 성경에 직접 나오지 않습니다. 다만 역사 기록상 마가복음에 나오는 헤로디아와 사도행전 12장의 헤롯 왕(아그리파 1세)의 아버지입니다. 두 자녀의 이야기는 각각 성경에서 읽을 수 있습니다.',context:[['딸 헤로디아 · 마가복음 6:17–29','MRK.6.17-29'],['아들 아그리파 1세 · 사도행전 12장','ACT.12']],refs:['j16']}
+};
+// 요세푸스의 가족 기록: 성경 이야기 및 본문 해석과 별도 표시.
+const wifeIds=['doris','mari1','mari2','malth','cleo','pallas','phaedra','elpis','nieceBrother','nieceSister'];
+const sonIds=['son','alex','arist','youngRome','herod2','arch','antipas','philip','herodCleo','phasael'];
+const auxFamily={
+ pallas:['팔라스','Pallas','헤롯 대왕의 배우자이자 파사엘의 어머니입니다.','요세푸스는 헤롯의 가족 목록에서 팔라스와 아들 파사엘을 함께 언급합니다.',[['great','배우자'],['phasael','아들']]],
+ phaedra:['파이드라','페드라, Phaedra, Phedra','헤롯 대왕의 배우자이자 록사나의 어머니입니다.','요세푸스는 파이드라에게서 딸 록사나가 태어났다고 기록합니다.',[['great','배우자']]],
+ elpis:['엘피스','Elpis','헤롯 대왕의 배우자이자 딸 살로메의 어머니입니다.','여기서 살로메는 헤롯 대왕의 딸입니다. 세례 요한 이야기와 연결되는 헤로디아의 딸 살로메와는 다른 사람입니다.',[['great','배우자']]],
+ nieceBrother:['이름 미상 · 형제의 딸','헤롯 배우자 조카','《유대 고대사》가 헤롯 대왕의 형제의 딸로 소개하는 배우자입니다.','요세푸스는 이 배우자에게 자녀가 없었다고 기록합니다.',[['great','배우자']]],
+ nieceSister:['이름 미상 · 자매의 딸','헤롯 배우자 조카','《유대 고대사》가 헤롯 대왕의 자매의 딸로 소개하는 배우자입니다.','요세푸스는 이 배우자에게 자녀가 없었다고 기록합니다.',[['great','배우자']]],
+ youngRome:['이름 미상 · 로마에서 죽은 아들','헤롯 대왕 막내 아들 이름 미상','헤롯 대왕과 마리암네 1세 사이의 세 아들 중 막내입니다.','요세푸스는 그가 로마에서 교육을 받았다고 기록합니다. 처형된 두 형 알렉산더·아리스토불루스 4세와는 다른 인물입니다.',[['great','아버지'],['mari1','어머니'],['alex','형제'],['arist','형제']]],
+ herodCleo:['헤롯 · 클레오파트라의 아들','Herod son of Cleopatra','헤롯 대왕과 예루살렘의 클레오파트라의 아들. 분봉왕 빌립과 어머니가 같은 형제입니다.','이 인물은 마리암네 2세가 낳은 헤롯 2세나 갈릴리 분봉왕 안티파스와 다릅니다.',[['great','아버지'],['cleo','어머니'],['philip','형제'],['herod2','다른 인물·이복형제']]],
+ phasael:['파사엘 · 팔라스의 아들','Phasael, Phasaelus','헤롯 대왕과 팔라스의 아들입니다.','헤롯 대왕의 형제 파사엘과 그 아들 파사엘도 같은 이름을 썼습니다. 이 항목은 팔라스가 낳은 헤롯 대왕의 아들을 가리킵니다.',[['great','아버지'],['pallas','어머니']]]
+};
+Object.assign(data.sources,{
+ war1:['요세푸스 · 《유대 전쟁사》 제1권','도리스의 출생지, 마리암네 1세의 세 아들, 말타케와 가족 목록.','https://penelope.uchicago.edu/josephus/war-1.html'],
+ war2:['요세푸스 · 《유대 전쟁사》 제2권','아켈라오의 폐위와 안티파스의 유배.','https://penelope.uchicago.edu/josephus/war-2.html']
+});
+for(const [id,[name,alias,kin,history,related]] of Object.entries(auxFamily)){
+ const wife=wifeIds.includes(id);
+ people[id]={name,alias,kin,history,related,wife,gen:wife?2:3,short:wife?'헤롯 대왕의 배우자':'헤롯 대왕의 아들',refs:[id==='youngRome'?'war1':'j17']};
+ readings[id]={story:'성경은 이 인물의 이름이나 행적을 따로 기록하지 않습니다. 아래 가족 관계와 생애는 요세푸스의 역사 기록을 근거로 합니다.'};
+}
+people.cleo.kin='헤롯 대왕의 배우자이자 분봉왕 빌립과 그의 형제 헤롯의 어머니입니다.';
+people.cleo.related.push(['herodCleo','아들']);
+people.mari1.related.push(['youngRome','막내아들']);
+people.great.related.push(...wifeIds.filter(id=>id!=='mari1').map(id=>[id,'배우자']),['son','아들'],['alex','아들'],['arist','아들'],['herod2','아들'],['youngRome','아들'],['herodCleo','아들'],['phasael','아들']);
+const ancient=(n)=>'https://lexundria.com/j_aj/'+n+'/wst';
+const A=(n)=>['《유대 고대사》 '+n,ancient(n)];
+const W=(n,b)=>['《유대 전쟁사》 '+n,data.sources['war'+b][2]];
+const household={
+ doris:{origin:'유대 지역 예루살렘 출생으로 기록됩니다. 형제 테우디온의 이름은 전하지만, 어느 가문에 속했는지는 알 수 없습니다.',brief:'예루살렘 출생 · 가문 미상',death:'사망 시기와 경위는 알 수 없습니다. 헤롯이 궁정에서 내보낸 기록은 있지만, 이는 사망 기록이 아닙니다.',end:'사망 경위 미상',records:[W('1권 22장 1절',1),A('17.69-79')]},
+ mari1:{origin:'유대의 하스몬 왕가. 아버지는 아리스토불루스 2세의 아들 알렉산더, 어머니는 히르카누스 2세의 딸 알렉산드라입니다.',brief:'유대 하스몬 왕가',death:'기원전 29년경, 궁정의 고발과 재판을 거쳐 남편 헤롯 대왕이 처형을 승인했습니다. 요세푸스는 구체적인 집행 방법을 밝히지 않습니다.',end:'헤롯 대왕의 명으로 처형 · 방법 미상',records:[['《유대 고대사》 15권 2장 5절',data.sources.j15[2]],A('15.229-236'),W('1권 22장 2절',1)]},
+ mari2:{origin:'유대인 보에투스 제사장 가문. 아버지 시몬은 예루살렘 시민이자 훗날 대제사장이고, 할아버지 보에투스는 이집트 알렉산드리아 시민으로 기록됩니다. 마리암네 본인의 출생지는 알 수 없습니다.',brief:'유대 보에투스 제사장 가문 · 집안은 알렉산드리아와 연결',death:'사망 시기와 경위는 알 수 없습니다. 요세푸스는 헤롯이 그녀와 이혼하고 아들 헤롯 2세를 유언에서 제외했다고 기록합니다.',end:'이혼 기록은 있으나 사망 경위 미상',records:[A('15.320'),['《유대 고대사》 17권 4장 2절',data.sources.j17[2]]]},
+ malth:{origin:'사마리아 사람입니다. 사마리아는 당시 유대 북쪽의 지역이자 사마리아 공동체의 터전이었습니다. 구체적인 가문이나 출생 도시는 알 수 없습니다.',brief:'사마리아 공동체 · 가문 미상',death:'헤롯 대왕이 죽은 뒤 로마에서 두 아들의 왕위 계승 문제가 논의되던 중 병에 걸려 사망했습니다(기원전 4년경). 어떤 병이었는지는 기록되지 않았습니다.',end:'로마에서 병으로 사망 · 병명 미상',records:[W('1권 28장 4절',1),A('17.215-250')]},
+ cleo:{origin:'요세푸스는 ‘예루살렘의 클레오파트라’라고 기록합니다. 어느 가문인지, 혈통이 무엇인지는 알 수 없습니다. 이집트 여왕 클레오파트라 7세와는 다른 인물입니다.',brief:'예루살렘과 연결 · 가문 미상',death:'사망 시기와 경위는 알 수 없습니다.',end:'사망 경위 미상',records:[A('17.19-22')]},
+ pallas:{origin:'출신 지역과 가문은 기록으로 확인할 수 없습니다. 이름만으로 출신을 판단하지 않습니다.',brief:'출신·가문 미상',death:'사망 시기와 경위는 알 수 없습니다.',end:'사망 경위 미상',records:[A('17.19-22')]},
+ phaedra:{origin:'출신 지역과 가문은 기록으로 확인할 수 없습니다.',brief:'출신·가문 미상',death:'사망 시기와 경위는 알 수 없습니다.',end:'사망 경위 미상',records:[A('17.19-22')]},
+ elpis:{origin:'출신 지역과 가문은 기록으로 확인할 수 없습니다.',brief:'출신·가문 미상',death:'사망 시기와 경위는 알 수 없습니다.',end:'사망 경위 미상',records:[A('17.19-22')]},
+ nieceBrother:{origin:'《유대 고대사》는 헤롯 대왕의 형제 쪽 친족으로 소개합니다. 이름, 정확한 출생지, 모계 가문은 알 수 없습니다.',brief:'헤롯의 형제 쪽 친족 · 이름과 출생지 미상',death:'사망 시기와 경위는 알 수 없습니다.',end:'사망 경위 미상',records:[A('17.19-22')]},
+ nieceSister:{origin:'《유대 고대사》는 헤롯 대왕의 자매 쪽 친족으로 소개합니다. 이름, 정확한 출생지, 부계 가문은 알 수 없습니다.',brief:'헤롯의 자매 쪽 친족 · 이름과 출생지 미상',death:'사망 시기와 경위는 알 수 없습니다.',end:'사망 경위 미상',records:[A('17.19-22')]},
+ son:{mother:'doris',death:'기원전 4년경, 아버지를 독살하려 했다는 혐의로 재판과 구금을 겪은 뒤 헤롯 대왕의 명을 받은 경비병들에게 처형되었습니다. 처형 방법은 기록되지 않았습니다. 요세푸스에 따르면 헤롯 대왕은 그로부터 닷새 뒤 죽었습니다.',end:'헤롯 대왕의 명으로 처형 · 방법 미상',records:[A('17.182-187'),['《유대 고대사》 17권 8장 1절',data.sources.j17[2]]]},
+ alex:{mother:'mari1',death:'기원전 7년경, 아버지 헤롯 대왕의 명령에 따라 형제 아리스토불루스 4세와 함께 세바스테(사마리아)에서 목이 졸려 처형되었습니다.',end:'세바스테에서 아버지의 명으로 교살',records:[A('16.390-394')]},
+ arist:{mother:'mari1',death:'기원전 7년경, 아버지 헤롯 대왕의 명령에 따라 형제 알렉산더와 함께 세바스테(사마리아)에서 목이 졸려 처형되었습니다.',end:'세바스테에서 아버지의 명으로 교살',records:[A('16.390-394')]},
+ youngRome:{mother:'mari1',death:'요세푸스는 로마에서 교육을 받다가 그곳에서 죽었다고 전합니다. 사망 연도와 원인은 알 수 없습니다.',end:'로마에서 사망 · 사인 미상',records:[W('1권 22장 2절',1)]},
+ herod2:{mother:'mari2',death:'요세푸스에 따르면 헤로디아가 떠날 때 그는 살아 있었습니다. 이후 언제, 어디서, 어떻게 죽었는지는 확인할 수 없습니다.',end:'사망 시기와 경위 미상',records:[['《유대 고대사》 18권 5장 4절',data.sources.j18[2]]]},
+ arch:{mother:'malth',death:'기원후 6년 폐위되어 로마령 갈리아의 비엔(오늘날 프랑스)으로 유배되었습니다. 이 유배 기록만으로는 정확한 사망 시기와 원인을 알 수 없습니다.',end:'갈리아 비엔으로 유배 · 사인 미상',records:[A('17.342-345')]},
+ antipas:{mother:'malth',death:'기원후 39년에 폐위되어 유배되었습니다. 《유대 고대사》는 갈리아의 리옹을 지정된 유배지로 기록하고, 《유대 전쟁사》는 스페인(히스파니아)에서 죽었다고 전합니다. 정확한 사망 시기와 원인은 알 수 없습니다.',end:'폐위·유배 뒤 사망 · 사인 미상',records:[A('18.252-255'),W('2권 9장 6절',2)]},
+ philip:{mother:'cleo',death:'기원후 34년경 율리아스에서 사망하여 생전에 마련한 무덤에 묻혔습니다. 요세푸스는 사망 장소를 전하지만, 사망 원인은 밝히지 않습니다.',end:'율리아스에서 사망 · 사인 미상',records:[A('18.106-108')]},
+ herodCleo:{mother:'cleo',death:'사망 시기와 경위는 알 수 없습니다. 분봉왕 빌립의 사망을 이 인물의 것으로 옮겨 읽어서는 안 됩니다.',end:'사망 경위 미상',records:[A('17.19-22')]},
+ phasael:{mother:'pallas',death:'사망 시기와 경위는 알 수 없습니다. 헤롯 대왕의 형제 파사엘의 죽음과는 별개의 인물입니다.',end:'사망 경위 미상',records:[A('17.19-22')]}
+};
+const link=(label,url)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} <span aria-hidden="true">↗</span><span class="sr"> (새 탭)</span></a>`;
+const label=(id)=>people[id].label||people[id].name;
+const recordGroup=(title,ids)=>`<section class="record-group"><h3>${esc(title)}</h3><ul>${ids.map(id=>{const f=household[id];return `<li class="record-item"><button class="tag" type="button" data-person="${id}">${esc(label(id))} <span aria-hidden="true">›</span></button><p><b>${f.mother?'어머니':'출신·가문'}</b> ${esc(f.mother?people[f.mother].name:f.brief)}<br><b>최후</b> ${esc(f.end)}</p></li>`;}).join('')}</ul></section>`;
+q('#record-list').innerHTML=recordGroup('배우자 · 10명',wifeIds)+recordGroup('아들 · 10명',sonIds);
+q('#record-note').innerHTML=`${link('《유대 고대사》 17.19–22',ancient('17.19-22'))}의 ‘당시 아내 아홉 명’에 그 전에 처형된 마리암네 1세를 더했습니다. 이름이 전하지 않는 마리암네의 막내아들은 ${link('《유대 전쟁사》 1권 22장 2절',data.sources.war1[2])}을 근거로 포함했습니다. 이름 없는 친족 배우자 둘의 관계는 《유대 고대사》의 표현을 따랐습니다.`;
+const familyFacts=(id)=>{const f=household[id];if(!f)return '';return `<dl>${f.origin?`<dt>출신과 가문</dt><dd>${esc(f.origin)}</dd>`:''}<dt>사망 경위</dt><dd>${esc(f.death)}</dd></dl><ul class="citations" aria-label="출신과 사망 기록의 출처">${f.records.map(([t,u])=>`<li>${link(t,u)}</li>`).join('')}</ul>`;};
+const node=(id,mobile=false,col=0,span=1)=>{
+ const p=people[id];
+ return `<button type="button" class="node ${p.ruler?'ruler ':''}${p.wife?'spouse':mobile?'m-node':''}" data-person="${id}" aria-pressed="false"${col?` style="grid-column:${col}/span ${span};grid-row:1"`:''}>${mobile&&!p.wife?`<span class="g-badge">${p.gen}세</span>`:''}<span class="names"><strong>${esc(label(id))}</strong>${p.wife?'':`<small>${esc(p.short)}</small>`}</span>${mobile&&!p.wife?'<span class="chev" aria-hidden="true">›</span>':''}</button>`;
+};
+const branch=(ids)=>ids.map((id)=>`<li>${node(id,true)}${data.children[id]?`<ul class="m-branch">${branch(data.children[id])}</ul>`:''}</li>`).join('');
+graph.innerHTML='<svg class="edges" aria-hidden="true"></svg>'+data.rows.map(([gen,cards])=>`<div class="g-row"><span class="g-label" style="grid-row:1">${gen==='혼인'?'배우자':`<b>${gen}</b>세대`}</span>${cards.map(([id,c,s])=>node(id,false,c,s)).join('')}</div>`).join('');
+mobileTree.innerHTML=`<div class="m-start">${node('father',true)}${node('great',true)}</div><ul class="m-families">${data.groups.map(([wife,...kids])=>`<li class="m-group">${node(wife,true)}<ul class="m-children">${branch(kids)}</ul></li>`).join('')}</ul>`;
+q('#events').innerHTML=data.events.map(([group,items])=>`<section class="event-group"><h3>${esc(group)}</h3><ul class="events">${items.map(([id,title,meta])=>`<li class="event"><button type="button" data-person="${id}">${esc(label(id))} <span aria-hidden="true">›</span></button><div class="title">${esc(title)}<span class="note">${esc(meta)}</span></div></li>`).join('')}</ul></section>`).join('');
+q('#source-list').innerHTML=Object.values(data.sources).map(([t,d,u])=>`<li>${link(t,u)}<small>${esc(d)}</small></li>`).join('');
+function draw(){
+ if(!graph.clientWidth)return;
+ const bounds=graph.getBoundingClientRect();
+ const at=(id)=>{const r=graph.querySelector(`[data-person="${id}"]`).getBoundingClientRect();return {x:r.left+r.width/2-bounds.left,top:r.top-bounds.top,bottom:r.bottom-bounds.top}};
+ const fan=(parent,ids,dash=false)=>{const a=at(parent), kids=ids.map(at), mid=(a.bottom+kids[0].top)/2;let d=`M ${a.x} ${a.bottom} V ${mid}`;
+ d+=` M ${Math.min(a.x,...kids.map(k=>k.x))} ${mid} H ${Math.max(a.x,...kids.map(k=>k.x))}`;
+ d+=kids.map(k=>` M ${k.x} ${mid} V ${k.top}`).join('');return `<path d="${d}" fill="none" stroke="${dash?'#a37c4e':'#899c8b'}" stroke-width="1.65"${dash?' stroke-dasharray="4 3"':''} />`;};
+ graph.querySelector('svg').innerHTML=fan('father',['great'])+fan('great',data.groups.map(g=>g[0]),true)+data.groups.map(([p,...ids])=>fan(p,ids)).join('')+Object.entries(data.children).map(([p,ids])=>fan(p,ids)).join('');
+}
+if('ResizeObserver' in window)new ResizeObserver(draw).observe(graph);
+window.addEventListener('resize',draw);requestAnimationFrame(draw);
+let current='father', trigger=null;
+function profile(id){
+ const p=people[id], r=readings[id];
+ const sect=(t,b,cls='')=>`<section${cls?` class="${cls}"`:''}><h3>${esc(t)}</h3>${b}</section>`;
+ const para=(v)=>`<p>${esc(v)}</p>`;
+ const citations=[...new Set([...(r.refs||[]), ...p.refs])].map(key=>`<li>${link(data.sources[key][0],data.sources[key][2])}</li>`).join('');
+ const verses=r.verses?`<ul class="verse-list">${r.verses.map(([t,ref,quote])=>`<li><figure><figcaption>${link(t+' · 개역한글 발췌',bibleUrl(ref))}</figcaption><blockquote>“${esc(quote)}”</blockquote></figure></li>`).join('')}</ul>`:'';
+ const context=r.context?`<p class="context"><strong>${r.verses?'문맥 읽기':'가족이 나오는 관련 본문'}:</strong><br>${r.context.map(([t,ref])=>link(t,bibleUrl(ref))).join('')}</p>`:'';
+ const scripture=`<p class="status-label">${esc(r.kind||(r.verses?'성경에 이름 또는 칭호로 등장':'성경에 직접 등장하지 않음'))}</p>${para(r.story)}${verses}${context}`;
+ const related=p.related.map(([person,rel])=>`<button class="tag" type="button" data-person="${person}">${esc(rel)} · <b>${esc(label(person))}</b></button>`).join('');
+ const interpretation=r.read?sect('본문 읽기 · 행동과 의미',para(r.read),'reading'):'';
+ const extra=r.extra?sect(r.historyTitle||'성경과 역사 기록 비교',para(r.extra),'notice'):'';
+ const record=household[id]?sect(p.wife?'출신·가문과 사망 · 역사 기록':'사망 경위 · 역사 기록',familyFacts(id),'family-facts'):'';
+ return `<header class="profile-head"><p class="kick">${p.gen}세대 · ${esc(p.short)}</p><h2 tabindex="-1">${esc(label(id))}</h2>${p.period?`<p class="period">${esc(p.period)}</p>`:''}</header><div class="profile-body">${sect(r.heading||'성경 속 이야기',scripture,'scripture')}${interpretation}${extra}${sect('가족 관계',para(p.kin)+`<div class="tags" style="margin-top:7px">${related}</div>`)}${record}<details class="historical"${r.verses?'':' open'}><summary>역사 배경과 출처</summary>${para(p.history)}<ul class="citations" style="margin-top:8px">${citations}</ul></details></div>`;
+}
+function select(id,button=null){
+ if(!Object.prototype.hasOwnProperty.call(people,id))return;
+ current=id;
+ all('.node[data-person]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.person===current)));
+ const content=profile(id);detail.innerHTML=content;detail.scrollTop=0;
+ if(!button)return;
+ if(narrow.matches){
+  const wasOpen=sheet.open;sheetContent.innerHTML=content;
+  if(!wasOpen){trigger=button;if(typeof sheet.showModal==='function')sheet.showModal();else sheet.setAttribute('open','');}
+  sheet.scrollTop=0;
+  if(wasOpen)sheetContent.querySelector('h2').focus({preventScroll:true});
+ }else{
+  q('#announcement').textContent=`${label(id)} 설명을 열었습니다.`;
+  const heading=detail.querySelector('h2');
+  if(button.closest('#detail'))heading.focus({preventScroll:true});
+  const {top,bottom}=heading.getBoundingClientRect();
+  if(top<0||bottom>window.innerHeight)detail.scrollIntoView({block:'start'});
+ }
+}
+sheet.addEventListener('close',()=>{if(trigger&&trigger.isConnected)trigger.focus({preventScroll:true});trigger=null;});
+const closeOnWide=()=>{if(!narrow.matches&&sheet.open&&typeof sheet.close==='function')sheet.close();};
+if(narrow.addEventListener)narrow.addEventListener('change',closeOnWide);else narrow.addListener(closeOnWide);
+document.addEventListener('click',(e)=>{
+ const p=e.target.closest('button[data-person]');if(p){select(p.dataset.person,p);return;}
+ const v=e.target.closest('button[data-view]');if(v){const name=v.dataset.view;all('button[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b===v)));q('#family').hidden=name!=='family';q('#bible').hidden=name!=='bible';requestAnimationFrame(draw);}
+});
+const normalize=(s)=>s.normalize('NFKC').toLocaleLowerCase('ko').replace(/[\s(),·,–-]/g,'');
+let matches=[];
+function find(){
+ const input=q('#query'), term=normalize(input.value), holder=q('#results');matches=[];
+ if(!term){holder.hidden=true;return;}
+ matches=Object.keys(people).filter(id=>[label(id),people[id].name,people[id].alias||'',people[id].short,household[id]?.brief||''].some(t=>normalize(t).includes(term)));
+ holder.hidden=false;q('#search-status').textContent=matches.length?`인물 ${matches.length}명 · 이름을 선택하면 설명이 열립니다.`:'일치하는 인물이 없습니다. 이름의 일부나 다른 표기로 찾아보세요.';
+ q('#matches').innerHTML=matches.map(id=>`<button class="tag" type="button" data-person="${id}"><b>${esc(label(id))}</b> · ${esc(people[id].short)}</button>`).join('');
+}
+q('#query').addEventListener('input',find);
+q('#search').addEventListener('submit',(e)=>{e.preventDefault();find();if(matches.length)select(matches[0],q('#query'));});
+select(current);
+</script>
+</body>
+</html>
